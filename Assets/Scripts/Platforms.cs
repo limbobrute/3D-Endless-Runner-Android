@@ -29,10 +29,11 @@ public class Platforms : MonoBehaviour
     }
     private void Update()
     {
+        float UpdatedSpeed = speed * gameManager.GlobalSpeedMulti;
         float z = transform.position.z;
-        z = z - (speed * Time.deltaTime * gameManager.GlobalSpeedMulti);
+        z = z - (UpdatedSpeed * Time.deltaTime);
         transform.position = new Vector3(transform.position.x, transform.position.y, z);
-
+        
         if(transform.position.z >= -0.1f && transform.position.z <= 0.1f && !hasSpawned && gameObject.CompareTag("Ground") && !(UpRamp || DownRamp))
         {
             gameManager.Spawn(); 

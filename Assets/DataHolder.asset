@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a298810389d3a8a44892f0f19f2dd118, type: 3}
   m_Name: DataHolder
   m_EditorClassIdentifier: 
-  SavedCoins: 0
-  CoinSpawnIncrease: 0
-  CoinSpawnCost: 10
+  SavedCoins: 3
+  CoinSpawnIncrease: 5
+  CoinSpawnCost: 15

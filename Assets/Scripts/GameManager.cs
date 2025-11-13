@@ -10,6 +10,7 @@ public class GameManager : MonoBehaviour
     public GameObject CoinButton;
     public TextMeshProUGUI CostShower;
     public TextMeshProUGUI HeldCoinUI;
+    public TextMeshProUGUI DistanceUI;
     public GameObject[] Platforms = new GameObject[0];
     public float GlobalSpeedMulti = 1f;
     public float UpRampMod = 0f;
@@ -21,8 +22,11 @@ public class GameManager : MonoBehaviour
     [SerializeField] GameObject JumpingObstcale;
     [SerializeField] GameObject Coin;
     [SerializeField] int CoinsHeld = 0;
+    [SerializeField] int Distance = 0;
+    [SerializeField] int DistanceThreshold = 50;
     [SerializeField] float YSpawn = 0.0f;
     [SerializeField] private bool GameOver = false;
+    [SerializeField] private bool CanSpawn = true;
     private bool RampedUp = false;
     private bool RampedDown = false;
 
@@ -40,37 +44,52 @@ public class GameManager : MonoBehaviour
         CoinSpawnChance += dataHolder.CoinSpawnIncrease;
         HeldCoinUI.text = "$ " + CoinsHeld.ToString();
     }
+   
+    public void IncreaseDistance()
+    {
+        Distance++;
+        DistanceUI.text = Distance.ToString();
+        if(Distance == DistanceThreshold)
+        {
+            DistanceThreshold = (int)(DistanceThreshold * 1.5f);
+            GlobalSpeedMulti += 0.2f;
+
+        }
+    }
 
     public void Spawn()
     {
-        int rand = Random.Range(0, Platforms.Length);
-        GameObject platform = Instantiate(Platforms[rand], new Vector3(0f, YSpawn, 9f), Quaternion.Euler(0f, 90f, 0f));
-
-        Platforms plat = platform.GetComponent<Platforms>();
-        if (plat.UpRamp || plat.DownRamp)
+        if (CanSpawn)//This is for testing specific platforms or situations
         {
-            if(plat.DownRamp && RampedUp)
-            { RampedUp = false; }
-            else if(plat.UpRamp && RampedDown)
-            { RampedDown = false; }
+            int rand = Random.Range(0, Platforms.Length);
+            GameObject platform = Instantiate(Platforms[rand], new Vector3(0f, YSpawn, 9f), Quaternion.Euler(0f, 90f, 0f));
 
-            if (plat.UpRamp && !RampedUp)
-            { 
-                SetYSpawn(UpRampMod); 
-                platform.transform.rotation = Quaternion.Euler(0f, 270f, 0f); 
-                RampedUp = true; 
-            }
-            else if (plat.UpRamp && RampedUp)
-            { Destroy(platform); Spawn(); }
+            Platforms plat = platform.GetComponent<Platforms>();
+            if (plat.UpRamp || plat.DownRamp)
+            {
+                if (plat.DownRamp && RampedUp)
+                { RampedUp = false; }
+                else if (plat.UpRamp && RampedDown)
+                { RampedDown = false; }
 
-            if (plat.DownRamp && !RampedDown)
-            { 
-                SetYSpawn(DownRampMod); 
-                platform.transform.rotation = Quaternion.Euler(0f, 270f, 0f); 
-                RampedDown = true; 
+                if (plat.UpRamp && !RampedUp)
+                {
+                    SetYSpawn(UpRampMod);
+                    platform.transform.rotation = Quaternion.Euler(0f, 270f, 0f);
+                    RampedUp = true;
+                }
+                else if (plat.UpRamp && RampedUp)
+                { Destroy(platform); Spawn(); }
+
+                if (plat.DownRamp && !RampedDown)
+                {
+                    SetYSpawn(DownRampMod);
+                    platform.transform.rotation = Quaternion.Euler(0f, 270f, 0f);
+                    RampedDown = true;
+                }
+                else if (plat.DownRamp && RampedDown)
+                { Destroy(platform); Spawn(); }
             }
-            else if (plat.DownRamp && RampedDown)
-            { Destroy(platform); Spawn(); }
         }
     }
 
@@ -89,6 +108,9 @@ public class GameManager : MonoBehaviour
     public void StartAgain()
     {
         dataHolder.SavedCoins = CoinsHeld;
+        GameOver = false;
+        swipe.enabled = true;
+        Buttons.SetActive(false);
         string currentSceneName = SceneManager.GetActiveScene().name;
         SceneManager.LoadScene(currentSceneName);
     }
@@ -100,7 +122,7 @@ public class GameManager : MonoBehaviour
         CoinsHeld -= dataHolder.CoinSpawnCost;
         HeldCoinUI.text = "$ " + CoinsHeld.ToString();
         CoinSpawnChance += increase;
-        Debug.Log("Increased Coin Spawn rate, which is now 0." + CoinSpawnChance.ToString() + "%");
+        Debug.Log("Increased Coin Spawn rate, which is now " + CoinSpawnChance.ToString() + "%");
     }
 
     public void CheckValidUpgrade()

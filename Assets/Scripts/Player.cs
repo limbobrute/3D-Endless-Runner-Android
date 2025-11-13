@@ -42,13 +42,18 @@ public class Player : MonoBehaviour
         }
     }
 
+    public void IncreaseDistance()
+    {
+        gameManager.IncreaseDistance();
+    }
+
     IEnumerator Jump()
     {
-        float x = 0f;
-        if (StartPos.x == 1)
+        float x = transform.position.x;
+        /*if (StartPos.x == 1)
         { x = 1f; }
         else if (StartPos.x == -1f)
-        { x = -1f; }
+        { x = -1f; }*/
         transform.position = new Vector3(x, transform.position.y + 0.05f, transform.position.z);
         float step = 0.1f;
         while (transform.position.y > StartPos.y)
