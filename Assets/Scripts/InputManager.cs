@@ -15,6 +15,9 @@ public class InputManager : MonoBehaviour
     public event EndTouch OnEndTouch;
     #endregion
 
+    /// <summary>
+    /// Makes sure that there is only 1 instance of this script in the current scene upon being loaded 
+    /// </summary>
     private void Awake()
     {
         if (Instance != null && Instance != this)

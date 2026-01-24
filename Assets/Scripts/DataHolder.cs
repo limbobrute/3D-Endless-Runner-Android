@@ -3,7 +3,7 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "DataHolder", menuName = "ScriptableObjects/DataHolder", order = 1)]
 public class DataHolder : ScriptableObject
 {
-    public int SavedCoins = 0;
-    public int CoinSpawnIncrease = 0;
-    public int CoinSpawnCost = 10;
+    [Tooltip("Total coins held by the Player. This is saved between runs")]public int SavedCoins = 0;
+    [Tooltip("Percent chance increase for coins to spawn.")]public int CoinSpawnIncrease = 0;
+    [Tooltip("Used to determine how much it cost the Player to increase the spawn rate of coins.")]public int CoinSpawnCost = 10;
 }
